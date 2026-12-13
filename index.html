@@ -1,500 +1,169 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MR RAFI | Personal Website</title>
+<title>MR RAFI | Personal Portfolio</title>
+<meta name="description" content="Azim Ahmed Rafi - Web Developer in the making. HTML, CSS, JavaScript ও Telegram Bot প্রজেক্ট।">
+<meta name="theme-color" content="#070b18">
+<meta property="og:title" content="MR RAFI | Personal Portfolio">
+<meta property="og:description" content="Web Development শিখছি এবং ডিজিটাল প্রজেক্ট বানাচ্ছি।">
+<meta property="og:type" content="website">
+<meta property="og:image" content="rafi.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
 <style>
-:root{
-  --bg:#07111f;--panel:#101e30;--text:#f4f8ff;
-  --muted:#a9bad0;--cyan:#00e5ff;--purple:#9b5cff;
-}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{
-  position:sticky;top:0;z-index:20;
-  background:#081525ed;border-bottom:1px solid #26364b;
-  padding:13px 16px
-}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:22px;font-weight:900;color:var(--cyan);white-space:nowrap}
-nav{
-  display:flex;gap:19px;overflow-x:auto;white-space:nowrap;
-  padding:13px 0 5px;scrollbar-width:thin
-}
-nav a{
-  color:#dce8f7;text-decoration:none;font-size:14px;
-  font-weight:800;letter-spacing:.2px;padding:7px 10px;
-  border-radius:8px;transition:.2s
-}
-nav a:hover{color:#07111f;background:#00e5ff}
-nav a.active{color:#07111f;background:#b9f4ff}
-nav a:nth-child(1).active{background:#00e5ff}
-nav a:nth-child(2).active{background:#b68aff}
-nav a:nth-child(3).active{background:#ffca68}
-nav a:nth-child(4).active{background:#70e6a1}
-nav a:nth-child(5).active{background:#ff8baf}
-nav a:nth-child(6).active{background:#9dd6ff}
-nav a:nth-child(7).active{background:#ffe17a}
-nav a:nth-child(8).active{background:#c5a7ff}
-nav a:nth-child(9).active{background:#ff9b70}
-button{
-  border:0;border-radius:10px;padding:11px 15px;color:white;
-  background:linear-gradient(100deg,#087caa,#7541c8);
-  font-weight:bold;cursor:pointer
-}
-section{padding:55px 17px;max-width:1050px;margin:auto}
-h1,h2{margin-top:0}
-h2{color:var(--cyan);text-align:center}
-p{color:var(--muted);line-height:1.7}
-.hero{
-  min-height:390px;display:flex;flex-direction:column;
-  justify-content:center;align-items:center;text-align:center;
-  background:radial-gradient(circle at 50% 20%,#173b60,#07111f 65%);
-  padding:45px 18px
-}
-.hero h1{font-size:clamp(36px,8vw,65px);margin:10px}
-.gradient{
-  background:linear-gradient(90deg,var(--cyan),var(--purple));
-  -webkit-background-clip:text;color:transparent
-}
-.card{background:var(--panel);border:1px solid #263b55;border-radius:17px;padding:22px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.gallery-box{
-  min-height:140px;border-radius:13px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#173b60,#40245e);font-size:35px
-}
-input,textarea{
-  width:100%;padding:13px;margin:8px 0;border:1px solid #38506b;
-  border-radius:9px;background:#081525;color:white
-}
-footer{text-align:center;padding:25px;color:var(--muted)}
-.small{font-size:13px;color:var(--muted)}
-.game-info{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;margin:15px 0}
-.game-info div{background:#14263b;padding:12px 17px;border-radius:10px;text-align:center}
-.game-info strong{color:var(--cyan);display:block}
-#snakeCanvas{
-  display:block;width:min(100%,420px);height:auto;
-  margin:12px auto;border:3px solid #50d9ff;
-  border-radius:12px;background:#102a37;touch-action:none
-}
-.direction-pad{
-  width:190px;margin:18px auto;display:grid;
-  grid-template-columns:repeat(3,1fr);gap:8px;
-  justify-items:center;align-items:center
-}
-.direction-pad button{width:54px;height:48px;padding:0;font-size:22px}
-.direction-pad .empty{visibility:hidden}
-#gameMessage{text-align:center;font-weight:bold;color:white;min-height:24px}
-.calculator{
-  max-width:340px;margin:auto;padding:20px;
-  background:linear-gradient(145deg,#dff6ff,#fff);
-  border-radius:20px;box-shadow:0 8px 25px #0003;color:#142238
-}
-#calcDisplay{
-  width:100%;height:65px;margin-bottom:14px;background:#f6fcff;
-  color:#142238;border:2px solid #b8e7fa;border-radius:12px;
-  text-align:right;font-size:25px;padding:12px
-}
-.calc-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.calc-buttons button{
-  min-height:53px;font-size:18px;background:#d9f1ff;color:#17364e;
-  border:1px solid #b6e4fa;border-radius:12px
-}
-.calc-buttons button.operator{background:#b9e8ff}
-.calc-buttons button.equal{background:#168fd0;color:white}
-.calc-buttons button.clear{background:#ffdfdf;color:#8d1515}
-.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:20px}
-.contact-link{
-  display:flex;align-items:center;gap:10px;color:white;text-decoration:none;
-  padding:13px 18px;border-radius:13px;font-weight:bold
-}
-.whatsapp{background:#168b4b}.telegram{background:#168bc7}
-.contact-link svg{width:25px;height:25px;fill:white}
-body.light{--bg:#edf4fb;--panel:#fff;--text:#142238;--muted:#53677e}
-body.light header{background:#ffffffed}
-body.light nav a{color:#142238}
-body.light input,body.light textarea{background:white;color:#142238}
-@media(max-width:600px){
-  header{padding:11px}.logo{font-size:18px}
-  nav{gap:12px}nav a{font-size:13px}
-  section{padding:40px 14px}
-}
+:root{--bg:#070b18;--panel:#121827;--panel2:#0d1728;--text:#f5f7ff;--muted:#aab4c8;--line:rgba(180,195,230,.16);--purple:#8064ff;--blue:#20c7e8;--green:#2bd67b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 12%,#17163e 0,transparent 35%),radial-gradient(circle at 85% 38%,#082d3b 0,transparent 34%),var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.wrap{width:min(100% - 32px,1000px);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(7,11,24,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0}.brand{font-weight:900;font-size:22px;letter-spacing:1px;white-space:nowrap}.brand span{color:#9a87ff}.navlinks{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--text);font-size:17px;flex:1;flex-wrap:nowrap}.navlinks a{padding:9px 15px;border-radius:12px;white-space:nowrap;border:1px solid transparent;transition:.2s;font-weight:800;font-size:17px;color:var(--text)}.navlinks a:hover,.navlinks a.active{color:white;background:linear-gradient(110deg,var(--purple),var(--blue));border-color:transparent;box-shadow:0 5px 18px #6655dd55}
+.hero{text-align:center;padding:54px 0 72px;position:relative;overflow:hidden}.avatar-ring{width:260px;height:260px;margin:0 auto 28px;border-radius:50%;padding:7px;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 0 0 12px rgba(130,105,255,.06),0 0 55px rgba(70,120,255,.22)}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#202b43;display:block}.availability{display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border:1px solid var(--line);border-radius:40px;color:var(--muted);margin:14px auto 22px;flex-wrap:wrap;justify-content:center}.dot{width:10px;height:10px;background:var(--green);border-radius:50%}
+.eyebrow{color:#9c8cff;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(38px,8vw,68px);line-height:1.08;margin:8px 0 18px}.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:18px}.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{padding:13px 26px;border-radius:14px;border:1px solid var(--line);font-weight:700;display:inline-block}.primary{background:linear-gradient(110deg,var(--purple),var(--blue));border:0;color:white}.secondary{background:rgba(255,255,255,.03)}.bottom-social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px auto 4px}.bottom-social a{min-width:46px;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--text);font-weight:900;font-size:18px;background:rgba(255,255,255,.04);transition:.2s}.bottom-social a:hover{transform:translateY(-3px);background:linear-gradient(110deg,var(--purple),var(--blue));color:white}.contact-arrow{text-align:center;font-size:25px;color:var(--muted);margin:-12px 0 18px}.contact-icons a{width:54px;height:54px;min-width:54px;padding:12px;border-radius:50%}.contact-icons svg{width:27px;height:27px;display:block}
+section{padding:62px 0}.section-tag{text-align:center;color:#9b8aff;letter-spacing:2px;font-weight:800;font-size:13px}.section-title{text-align:center;font-size:clamp(29px,5vw,42px);margin:5px 0 12px}.section-sub{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 34px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:linear-gradient(145deg,rgba(23,31,48,.96),rgba(13,21,37,.96));border:1px solid var(--line);border-radius:22px;padding:24px}.card h3{margin:0 0 10px;font-size:21px}.card p{margin:0;color:var(--muted)}.profile-photo{width:100%;max-width:440px;height:330px;object-fit:cover;border-radius:18px;background:#202b43;display:block;margin:0 auto 22px}.facts{display:grid;gap:14px}.fact{padding:12px 0;border-bottom:1px dashed var(--line);color:var(--muted);word-break:break-word}.fact b{color:white}.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.chip{background:#1b2942;border:1px solid var(--line);padding:7px 14px;border-radius:30px;color:#b9b0ff;font-weight:700;font-size:14px}
+.project-label{color:#42d4e8;font-weight:800;letter-spacing:1px;font-size:13px}.project-label.soon{color:#f5c542}.project-card{min-height:210px}.project-card .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.details{display:inline-block;color:#b8c3d8;border-top:1px dashed var(--line);padding-top:14px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted)}
+.top{position:fixed;right:18px;bottom:20px;width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-size:24px;box-shadow:0 8px 30px #0006;color:white}
+@media(max-width:700px){.nav{justify-content:center;gap:8px}.nav-tools{position:absolute;right:16px;top:12px}.navlinks{order:3;flex-basis:100%;width:100%;overflow-x:auto;justify-content:flex-start;padding:4px 0 7px;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}.navlinks a{padding:7px 12px;font-size:15px;font-weight:800}.hero{padding-top:42px}.avatar-ring{width:220px;height:220px}.grid{grid-template-columns:1fr}.profile-photo{height:280px}section{padding:48px 0}}
+
+.nav-tools{display:flex;align-items:center;gap:10px}
+.theme-toggle{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:20px;cursor:pointer}
+.avatar-ring{position:relative;isolation:isolate;padding:7px;background:transparent}
+.avatar-ring:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#8b5cf6,#22d3ee,#36e6a1,#f5c542,#ec4899,#8b5cf6);animation:spinRing 4s linear infinite;z-index:-1}
+.avatar-ring:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg);z-index:-1}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.animated-name{display:flex;justify-content:center;gap:2px;margin:0 0 8px;font-size:clamp(38px,8vw,68px);line-height:1.15;font-weight:900;letter-spacing:2px}
+.animated-name span{display:inline-block;animation:letterPulse 2.8s ease-in-out infinite}
+.animated-name span:nth-child(1){animation-delay:0s}.animated-name span:nth-child(2){animation-delay:.12s}.animated-name span:nth-child(3){animation-delay:.24s}.animated-name span:nth-child(4){animation-delay:.36s}.animated-name span:nth-child(5){animation-delay:.48s}.animated-name span:nth-child(6){animation-delay:.60s}.animated-name span:nth-child(7){animation-delay:.72s}
+@keyframes letterPulse{0%,100%{opacity:1;transform:translateY(0) scale(1)}45%{opacity:.18;transform:translateY(-9px) scale(.88)}65%{opacity:1;transform:translateY(0) scale(1.08)}}
+body.light{--bg:#f2f5ff;--panel:#fff;--panel2:#e9eefb;--text:#172033;--muted:#536078;--line:rgba(30,45,80,.16);background:radial-gradient(circle at 15% 12%,#dedaff 0,transparent 35%),radial-gradient(circle at 85% 38%,#d5f7ff 0,transparent 34%),var(--bg)}
+body.light header{background:rgba(242,245,255,.9)}
+body.light .card{background:linear-gradient(145deg,#fff,#edf2ff)}
+body.light .fact b{color:#172033}
+body.light .chip{background:#e8eaff;color:#5140a8}
+body.light .avatar-ring:after{background:var(--bg)}
+body.light .navlinks a:hover,body.light .navlinks a.active{color:white}
+@media(prefers-reduced-motion:reduce){.avatar-ring:before,.animated-name span{animation:none!important}}
+
+.review-form{display:grid;gap:14px;max-width:640px;margin:0 auto}
+.review-form label{font-weight:800;display:block;margin-bottom:6px}
+.review-form input,.review-form textarea{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:16px;font-family:inherit}
+.review-form textarea{min-height:140px;resize:vertical}
+.review-form input:focus,.review-form textarea:focus{outline:2px solid var(--purple)}
+.send-btn{padding:15px;border:0;border-radius:14px;background:linear-gradient(110deg,var(--purple),var(--blue));color:#fff;font-weight:900;font-size:19px;cursor:pointer;transition:.2s}
+.send-btn:hover{transform:translateY(-2px)}
+.send-btn:disabled{opacity:.6;cursor:wait}
+.form-msg{text-align:center;font-weight:800;min-height:24px}
+.form-msg.ok{color:var(--green)}
+.form-msg.err{color:#ff6b6b}
+.hp{display:none}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="top">
-    <div class="logo">MR RAFI.</div>
-    <button onclick="toggleTheme()">☀️ / 🌙</button>
-  </div>
-  <nav id="mainNav">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#games">Games</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#projects">Projects</a>
-    <a href="#products">Products</a>
-    <a href="#videos">Videos</a>
-    <a href="#calculator">Calculator</a>
-    <a href="#contact">Contact Me</a>
-  </nav>
-</header>
-
+<header><div class="wrap nav"><a class="brand" href="#home">MR <span>RAFI</span></a><div class="nav-tools"><button class="theme-toggle" id="themeToggle" type="button" aria-label="রঙ পরিবর্তন">☀️</button></div><nav class="navlinks"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav></div></header>
 <main>
-<section class="hero" id="home">
-  <p>WELCOME TO MY PERSONAL WEBSITE</p>
-  <h1>I'm <span class="gradient">MR RAFI</span></h1>
-  <h3>Welcome to my digital world</h3>
-  <p>Learning • Creativity • Technology</p>
-  <a href="#about"><button>Explore More</button></a>
-</section>
 
-<section id="about">
-  <h2>About Me</h2>
-  <div class="card">
-    <h3>Azim Ahmed Rafi</h3>
-    <p>Welcome to my personal website. I am interested in technology,
-    web development, online work and learning new things.</p>
-    <p>My goal is to learn, create and improve every day.</p>
-  </div>
-</section>
+<section class="hero" id="home"><div class="wrap">
+<div class="avatar-ring"><img class="avatar" src="rafi.jpg" alt="MR RAFI profile photo"></div>
+<div class="eyebrow">HI, I AM</div>
+<h1 class="animated-name" aria-label="MR RAFI"><span>M</span><span>R</span><span>&nbsp;</span><span>R</span><span>A</span><span>F</span><span>I</span></h1>
+<div class="availability"><span class="dot"></span><b>Learning &amp; Building</b><span>Open to opportunities</span></div>
+<p>আমি Azim Ahmed Rafi। আমি Web Development শিখছি এবং নিজের দক্ষতা দিয়ে সুন্দর ওয়েবসাইট ও ডিজিটাল প্রজেক্ট তৈরি করছি।</p>
+<div class="actions"><a class="btn secondary" href="#about">View My Profile</a><a class="btn primary" href="#contact">Contact Me</a></div>
+</div></section>
 
-<section id="games">
-  <h2>🐍 Snake Game</h2>
-  <div class="card">
-    <p style="text-align:center">চারকোনা মাঠে সাপ চালিয়ে খাবারের বল খাও। ১০টি বল খেলে তুমি জিতবে!</p>
-    <div class="game-info">
-      <div>খেয়েছে<strong id="snakeScore">0 / 10</strong></div>
-      <div>অবস্থা<strong id="snakeStatus">Ready</strong></div>
-    </div>
-    <canvas id="snakeCanvas" width="420" height="420"></canvas>
-    <div id="gameMessage">START চাপ দিয়ে খেলা শুরু করো</div>
-    <div style="text-align:center">
-      <button onclick="startSnake()">START / RESTART</button>
-    </div>
-    <div class="direction-pad">
-      <span class="empty"></span>
-      <button onclick="changeDirection('up')">⬆️</button>
-      <span class="empty"></span>
-      <button onclick="changeDirection('left')">⬅️</button>
-      <button onclick="changeDirection('down')">⬇️</button>
-      <button onclick="changeDirection('right')">➡️</button>
-    </div>
-    <p class="small" style="text-align:center">
-      চারটি বোতাম দিয়ে সাপ চালাও। খাবারের বল খেলে সাপ বড় হবে।
-      ১০টি বল খেলে তুমি জিতবে। দেয়ালে বা নিজের গায়ে লাগলে খেলা শেষ।
-    </p>
-  </div>
-</section>
+<section id="about"><div class="wrap"><div class="section-tag">ABOUT ME</div><h2 class="section-title">আমার সম্পর্কে</h2><p class="section-sub">আমার পরিচয়, আগ্রহ এবং শেখার যাত্রা।</p>
+<div class="grid">
+<div class="card"><img class="profile-photo" src="rafi.jpg" alt="MR RAFI"><div class="facts">
+<div class="fact">👤 <b>Name:</b> Azim Ahmed Rafi</div>
+<div class="fact">📍 <b>Location:</b> Netrokona, Bangladesh</div>
+<div class="fact">✉️ <b>Email:</b> azimahamedrafi@gmail.com</div>
+<div class="fact">✈️ <b>Telegram:</b> @azimahamedrafi</div>
+<div class="fact">🌐 <b>Languages:</b> Bangla, English</div>
+<div class="fact">🟢 <b>Status:</b> Learning &amp; Building</div>
+</div></div>
+<div class="card"><h3>আমার যাত্রা</h3><p>নতুন কিছু শেখার আগ্রহ থেকেই ওয়েব ডেভেলপমেন্ট শুরু করেছি। HTML, CSS ও JavaScript দিয়ে ধাপে ধাপে নিজের প্রজেক্ট তৈরি করছি। প্রতিদিন অনুশীলন করে দক্ষতা বাড়ানোই আমার লক্ষ্য।</p><br><h3>Working Philosophy</h3><p>নিয়মিত শেখা, পরিষ্কার কোড লেখা, ধৈর্য ধরে সমস্যা সমাধান করা এবং প্রতিটি কাজ থেকে অভিজ্ঞতা অর্জন করা।</p><br><h3>Professional Interests</h3><p>Web Development, JavaScript, Website Design, Telegram Bot এবং Automation সম্পর্কে শেখা।</p></div>
+</div></div></section>
 
-<section id="gallery">
-  <h2>My Gallery</h2>
-  <div class="grid">
-    <div class="gallery-box">🌄</div>
-    <div class="gallery-box">🌌</div>
-    <div class="gallery-box">✨</div>
-  </div>
-</section>
+<section id="skills"><div class="wrap"><div class="section-tag">MY SKILLS</div><h2 class="section-title">Skills &amp; Technologies</h2><p class="section-sub">যেসব প্রযুক্তি নিয়ে শিখছি ও অনুশীলন করছি।</p><div class="card"><div class="skills"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Python (Basic)</span><span class="chip">Telegram Bot</span><span class="chip">Responsive Design</span><span class="chip">Git &amp; GitHub</span><span class="chip">Web Design</span></div></div></div></section>
 
-<section id="projects">
-  <h2>My Projects</h2>
-  <div class="grid">
-    <div class="card"><h3>🌐 Personal Website</h3><p>My personal web project.</p></div>
-    <div class="card"><h3>🧮 Calculator</h3><p>A simple calculator project.</p></div>
-    <div class="card"><h3>🐍 Snake Game</h3><p>A square snake game.</p></div>
-  </div>
-</section>
+<section id="projects"><div class="wrap"><div class="section-tag">MY WORK</div><h2 class="section-title">Featured Projects</h2><p class="section-sub">আমার শেখার পথে তৈরি করা কিছু কাজ।</p><div class="grid">
+<div class="card project-card"><span class="project-label">WEB DEVELOPMENT</span><h3>MR RAFI Portfolio</h3><p>নিজের পরিচয়, দক্ষতা ও প্রজেক্ট তুলে ধরার জন্য তৈরি ব্যক্তিগত ওয়েবসাইট।</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
+<div class="card project-card"><span class="project-label">BOT PROJECT</span><h3>Online Earning BD Bot</h3><p>Telegram bot development শেখার একটি চলমান অনুশীলনমূলক প্রজেক্ট।</p><div class="chips"><span class="chip">Python</span><span class="chip">Telegram Bot</span></div><a class="details" href="https://t.me/OnlineEarningBD_RafiBot" target="_blank" rel="noopener">→ Details</a></div>
+<div class="card project-card"><span class="project-label soon">COMING SOON</span><h3>To-Do List App</h3><p>টাস্ক যোগ, মুছা ও সম্পন্ন চিহ্ন দেওয়ার অ্যাপ, Local Storage-এ সেভ হবে।</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
+<div class="card project-card"><span class="project-label soon">COMING SOON</span><h3>Business Landing Page</h3><p>ছোট ব্যবসার জন্য রেসপনসিভ ল্যান্ডিং পেজের ডেমো।</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+</div></div></section>
 
-<section id="products">
-  <h2>Products</h2>
-  <div class="card">
-    <h3>My Products</h3>
-    <p>My products and services will be displayed here.</p>
-  </div>
-</section>
+<section id="reviews"><div class="wrap"><div class="section-tag">REVIEWS</div><h2 class="section-title">Client Reviews</h2><p class="section-sub">আমার কাজ সম্পর্কে আপনার মতামত জানান।</p>
+<div class="card">
+<form class="review-form" id="reviewForm">
+<input type="hidden" name="access_key" value="484b0ab7-7935-4dfa-ac60-5a73dddf52f1">
+<input type="hidden" name="subject" value="নতুন রিভিউ - MR RAFI Portfolio">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+<div><label for="rname">আপনার নাম</label><input type="text" id="rname" name="name" placeholder="আপনার নাম লিখুন" required></div>
+<div><label for="raddress">ঠিকানা</label><input type="text" id="raddress" name="address" placeholder="জেলা / এলাকা" required></div>
+<div><label for="remail">ইমেইল</label><input type="email" id="remail" name="email" placeholder="example@gmail.com" required></div>
+<div><label for="rmsg">আপনার মতামত</label><textarea id="rmsg" name="message" placeholder="এখানে আপনার মতামত লিখুন..." required></textarea></div>
+<button type="submit" class="send-btn" id="sendBtn">Send</button>
+<div class="form-msg" id="formMsg"></div>
+</form>
+</div></div></section>
 
-<section id="videos">
-  <h2>My Videos</h2>
-  <div class="card">
-    <h3>YouTube Video</h3>
-    <div style="position:relative;padding-bottom:56.25%;height:0">
-      <iframe src="https://www.youtube.com/embed/N96Vo0edsIc"
-        title="YouTube video" allowfullscreen
-        style="position:absolute;width:100%;height:100%;left:0;top:0;border:0;border-radius:12px">
-      </iframe>
-    </div>
-    <p><a href="https://youtu.be/N96Vo0edsIc?si=z9fsjg8Ihabz0WlX"
-      target="_blank" style="color:var(--cyan)">Watch on YouTube</a></p>
-  </div>
-</section>
+<section id="contact"><div class="wrap"><h2 class="section-title">My Contact</h2><div class="contact-arrow" aria-hidden="true">↓</div>
+<div class="bottom-social contact-icons">
+<a href="https://mail.google.com/mail/?view=cm&to=azimahamedrafi@gmail.com&su=Hello%20Rafi" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg></a>
+<a href="https://t.me/azimahamedrafi" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1 .2-1.5L20.4 3c.9-.3 1.7.2 1.3 1.3z"/></svg></a>
+<a href="https://www.facebook.com/share/1CdNGsspMp/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg></a>
+</div></div></section>
 
-<section id="calculator">
-  <h2>Calculator</h2>
-  <div class="calculator">
-    <input id="calcDisplay" placeholder="0" readonly>
-    <div class="calc-buttons">
-      <button class="clear" onclick="clearDisplay()">C</button>
-      <button onclick="deleteNumber()">←</button>
-      <button class="operator" onclick="press('%')">%</button>
-      <button class="operator" onclick="press('/')">÷</button>
-      <button onclick="press('7')">7</button>
-      <button onclick="press('8')">8</button>
-      <button onclick="press('9')">9</button>
-      <button class="operator" onclick="press('*')">×</button>
-      <button onclick="press('4')">4</button>
-      <button onclick="press('5')">5</button>
-      <button onclick="press('6')">6</button>
-      <button class="operator" onclick="press('-')">−</button>
-      <button onclick="press('1')">1</button>
-      <button onclick="press('2')">2</button>
-      <button onclick="press('3')">3</button>
-      <button class="operator" onclick="press('+')">+</button>
-      <button onclick="press('0')">0</button>
-      <button onclick="press('.')">.</button>
-      <button class="equal" style="grid-column:span 2" onclick="calculate()">=</button>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <h2>Contact Me</h2>
-  <div class="card">
-    <p style="text-align:center">Feel free to contact me.</p>
-    <div class="contact-links">
-      <a class="contact-link whatsapp" href="https://wa.me/8801760409946" target="_blank">
-        <svg viewBox="0 0 32 32">
-          <path d="M16 .8A15.1 15.1 0 0 0 3 23.6L.9 31l7.6-2A15.1 15.1 0 1 0 16 .8zm0 27.4c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.5 1.2 1.2-4.4-.3-.5A12.4 12.4 0 1 1 16 28.2zm6.8-9.3c-.4-.2-2.1-1-2.5-1.1-.3-.1-.6-.2-.8.2-.3.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.5z"/>
-        </svg>WhatsApp
-      </a>
-      <a class="contact-link telegram" href="https://t.me/azimahamedrafi" target="_blank">
-        <svg viewBox="0 0 24 24">
-          <path d="M21.9 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5.2z"/>
-        </svg>Telegram
-      </a>
-    </div>
-  </div>
-</section>
 </main>
-
-<footer>© 2026 MR RAFI. All Rights Reserved.</footer>
+<footer><div class="wrap">© 2026 MR RAFI. Built while learning and growing.</div></footer>
+<a class="top" href="#home" aria-label="Back to top">↑</a>
 
 <script>
-function toggleTheme(){
-  document.body.classList.toggle("light");
-}
+(function(){
+  const links=[...document.querySelectorAll('.navlinks a')];
+  links.forEach(link=>link.addEventListener('click',()=>{links.forEach(item=>item.classList.remove('active'));link.classList.add('active');}));
+  const sections=links.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}
+    }),{rootMargin:'-35% 0px -55% 0px'});
+    sections.forEach(section=>observer.observe(section));
+  }
+  const button=document.getElementById('themeToggle');
+  if(button){
+    try{if(localStorage.getItem('mrRafiTheme')==='light')document.body.classList.add('light');}catch(e){}
+    const refresh=function(){button.textContent=document.body.classList.contains('light')?'🌙':'☀️';};
+    refresh();
+    button.addEventListener('click',function(){
+      document.body.classList.toggle('light');
+      try{localStorage.setItem('mrRafiTheme',document.body.classList.contains('light')?'light':'dark');}catch(e){}
+      refresh();
+    });
+  }
+})();
+</script>
 
-/* MENU ACTIVE COLOR */
-const menuLinks=document.querySelectorAll("#mainNav a");
-menuLinks.forEach(link=>{
-  link.addEventListener("click",()=>{
-    menuLinks.forEach(item=>item.classList.remove("active"));
-    link.classList.add("active");
+<script>
+(function(){
+  const form=document.getElementById('reviewForm');
+  if(!form)return;
+  const btn=document.getElementById('sendBtn');
+  const msg=document.getElementById('formMsg');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    btn.disabled=true;btn.textContent='পাঠানো হচ্ছে...';msg.textContent='';msg.className='form-msg';
+    try{
+      const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+      const data=await res.json();
+      if(data.success){msg.textContent='ধন্যবাদ! আপনার মতামত পাঠানো হয়েছে।';msg.classList.add('ok');form.reset();}
+      else{throw new Error();}
+    }catch(err){msg.textContent='পাঠানো যায়নি, আবার চেষ্টা করুন।';msg.classList.add('err');}
+    btn.disabled=false;btn.textContent='Send';
   });
-});
-const pageSections=document.querySelectorAll("main section[id]");
-window.addEventListener("scroll",()=>{
-  let current="";
-  pageSections.forEach(section=>{
-    if(window.scrollY>=section.offsetTop-150) current=section.id;
-  });
-  menuLinks.forEach(link=>{
-    link.classList.toggle("active",link.getAttribute("href")==="#"+current);
-  });
-});
-
-/* CALCULATOR */
-let calcValue="";
-const calcDisplay=document.getElementById("calcDisplay");
-function press(value){
-  if(calcValue==="Error")calcValue="";
-  calcValue+=value;
-  calcDisplay.value=calcValue;
-}
-function clearDisplay(){calcValue="";calcDisplay.value=""}
-function deleteNumber(){
-  calcValue=calcValue.slice(0,-1);
-  calcDisplay.value=calcValue;
-}
-function calculate(){
-  if(!calcValue)return;
-  if(!/^[0-9+\-*/%.() ]+$/.test(calcValue)){
-    calcValue="Error";calcDisplay.value=calcValue;return;
-  }
-  try{
-    const result=Function('"use strict";return ('+calcValue+')')();
-    if(!Number.isFinite(result))throw new Error("Invalid");
-    calcValue=String(Number(result.toFixed(8)));
-    calcDisplay.value=calcValue;
-  }catch(error){
-    calcValue="Error";calcDisplay.value="Error";
-  }
-}
-
-/* SQUARE SNAKE GAME */
-const canvas=document.getElementById("snakeCanvas");
-const ctx=canvas.getContext("2d");
-const scoreEl=document.getElementById("snakeScore");
-const statusEl=document.getElementById("snakeStatus");
-const message=document.getElementById("gameMessage");
-
-const CELL=20;
-const GRID=21;
-let snake=[];
-let food={x:15,y:10};
-let direction="right";
-let nextDirection="right";
-let eaten=0;
-let running=false;
-let timer=null;
-
-function drawBoard(){
-  ctx.fillStyle="#102a37";
-  ctx.fillRect(0,0,420,420);
-
-  ctx.strokeStyle="#244554";
-  ctx.lineWidth=1;
-  for(let i=0;i<=GRID;i++){
-    ctx.beginPath();
-    ctx.moveTo(i*CELL,0);
-    ctx.lineTo(i*CELL,420);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(0,i*CELL);
-    ctx.lineTo(420,i*CELL);
-    ctx.stroke();
-  }
-
-  ctx.strokeStyle="#64e7ff";
-  ctx.lineWidth=5;
-  ctx.strokeRect(2,2,416,416);
-}
-
-function drawFood(){
-  ctx.fillStyle="#ffcf35";
-  ctx.beginPath();
-  ctx.arc(food.x*CELL+10,food.y*CELL+10,8,0,Math.PI*2);
-  ctx.fill();
-  ctx.fillStyle="#fff2a8";
-  ctx.beginPath();
-  ctx.arc(food.x*CELL+7,food.y*CELL+7,3,0,Math.PI*2);
-  ctx.fill();
-}
-
-function drawSnake(){
-  snake.forEach((part,index)=>{
-    ctx.fillStyle=index===0?"#a5ff63":"#35d875";
-    ctx.beginPath();
-    ctx.roundRect(part.x*CELL+2,part.y*CELL+2,16,16,5);
-    ctx.fill();
-
-    if(index===0){
-      ctx.fillStyle="#10251a";
-      ctx.beginPath();
-      ctx.arc(part.x*CELL+6,part.y*CELL+7,2,0,Math.PI*2);
-      ctx.arc(part.x*CELL+14,part.y*CELL+7,2,0,Math.PI*2);
-      ctx.fill();
-    }
-  });
-}
-
-function drawGame(){
-  drawBoard();
-  drawFood();
-  drawSnake();
-}
-
-function placeFood(){
-  let point;
-  do{
-    point={x:Math.floor(Math.random()*GRID),y:Math.floor(Math.random()*GRID)};
-  }while(snake.some(part=>part.x===point.x&&part.y===point.y));
-  food=point;
-}
-
-function startSnake(){
-  clearInterval(timer);
-  snake=[
-    {x:5,y:10},
-    {x:4,y:10},
-    {x:3,y:10},
-    {x:2,y:10}
-  ];
-  direction="right";
-  nextDirection="right";
-  eaten=0;
-  running=true;
-  placeFood();
-  scoreEl.textContent="0 / 10";
-  statusEl.textContent="Playing";
-  message.textContent="খাবারের বল খাও!";
-  drawGame();
-  timer=setInterval(moveSnake,140);
-}
-
-function changeDirection(newDirection){
-  if(!running)return;
-  const opposite={up:"down",down:"up",left:"right",right:"left"};
-  if(opposite[direction]!==newDirection)nextDirection=newDirection;
-}
-
-function moveSnake(){
-  direction=nextDirection;
-  const head={...snake[0]};
-
-  if(direction==="up")head.y--;
-  if(direction==="down")head.y++;
-  if(direction==="left")head.x--;
-  if(direction==="right")head.x++;
-
-  if(head.x<0||head.x>=GRID||head.y<0||head.y>=GRID){
-    endGame(false);return;
-  }
-
-  const eating=head.x===food.x&&head.y===food.y;
-  const body=eating?snake:snake.slice(0,-1);
-
-  if(body.some(part=>part.x===head.x&&part.y===head.y)){
-    endGame(false);return;
-  }
-
-  snake.unshift(head);
-
-  if(eating){
-    eaten++;
-    scoreEl.textContent=eaten+" / 10";
-    if(eaten>=10){endGame(true);return}
-    placeFood();
-  }else{
-    snake.pop();
-  }
-  drawGame();
-}
-
-function endGame(won){
-  running=false;
-  clearInterval(timer);
-  statusEl.textContent=won?"Won!":"Game Over";
-  message.textContent=won
-    ?"🎉 অভিনন্দন! তুমি গেম জিতেছ!"
-    :"খেলা শেষ! আবার START চাপ দিয়ে খেলো।";
-  drawGame();
-}
-
-document.addEventListener("keydown",event=>{
-  const keys={
-    ArrowUp:"up",ArrowDown:"down",
-    ArrowLeft:"left",ArrowRight:"right"
-  };
-  if(keys[event.key]){
-    event.preventDefault();
-    changeDirection(keys[event.key]);
-  }
-});
-
-drawBoard();
+})();
 </script>
 </body>
-</html>
+                                          </html>
